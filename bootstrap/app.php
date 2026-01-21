@@ -16,7 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Performance optimization middlewares
+        $middleware->web(append: [
+            \App\Http\Middleware\OptimizeResponse::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
