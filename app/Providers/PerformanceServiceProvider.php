@@ -47,15 +47,19 @@ class PerformanceServiceProvider extends ServiceProvider
     {
         // Cache navigation menu items
         View::composer('*', function ($view) {
-            // Cache post counts for 1 hour
-            $postCounts = Cache::remember('nav_post_counts', 3600, function () {
-                return [
-                    'announcements' => \App\Models\Post::where('type', 'announcement')
-                        ->where('is_published', true)->count(),
-                ];
-            });
-
-            $view->with('cachedPostCounts', $postCounts);
+            try {
+                // Cache post counts for 1 hour
+                $postCounts = Cache::remember('nav_post_counts', 3600, function () {
+                    return [
+                        'announcements' => \App\Models\Post::where('type', 'announcement')
+                            ->where('is_published', true)->count(),
+                    ];
+                });
+                $view->with('cachedPostCounts', $postCounts);
+            } catch (\Exception $e) {
+                // If database error, provide default values
+                $view->with('cachedPostCounts', ['announcements' => 0]);
+            }
         });
     }
 
