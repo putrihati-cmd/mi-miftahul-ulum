@@ -97,6 +97,19 @@ Route::get('/cerita', [PostController::class, 'stories'])->name('cerita.index');
 Route::get('/artikel', [PostController::class, 'articles'])->name('artikel.index');
 Route::get('/pengumuman', [PostController::class, 'announcements'])->name('pengumuman.index');
 
+// =========================================
+// HALAMAN LEGAL
+// =========================================
+Route::get('/kebijakan-privasi', function () {
+    $content = \App\Models\Setting::get('privacy_policy', '<h2>Kebijakan Privasi</h2><p>Konten belum tersedia.</p>');
+    return view('legal.privacy-policy', compact('content'));
+})->name('privacy-policy');
+
+Route::get('/syarat-ketentuan', function () {
+    $content = \App\Models\Setting::get('terms_of_service', '<h2>Syarat dan Ketentuan</h2><p>Konten belum tersedia.</p>');
+    return view('legal.terms', compact('content'));
+})->name('terms');
+
 // Legacy route - redirect ke cerita
 Route::get('/berita', fn () => redirect()->route('cerita.index'))->name('berita');
 

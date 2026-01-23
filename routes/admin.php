@@ -92,6 +92,12 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::put('/general', [\App\Http\Controllers\Admin\SettingController::class, 'updateGeneral'])->name('general.update');
         Route::get('/whatsapp', [\App\Http\Controllers\Admin\SettingController::class, 'whatsapp'])->name('whatsapp');
         Route::put('/whatsapp', [\App\Http\Controllers\Admin\SettingController::class, 'updateWhatsapp'])->name('whatsapp.update');
+        Route::get('/social-media', [\App\Http\Controllers\Admin\SettingController::class, 'socialMedia'])->name('social-media');
+        Route::put('/social-media', [\App\Http\Controllers\Admin\SettingController::class, 'updateSocialMedia'])->name('social-media.update');
+        Route::get('/statistics', [\App\Http\Controllers\Admin\SettingController::class, 'statistics'])->name('statistics');
+        Route::put('/statistics', [\App\Http\Controllers\Admin\SettingController::class, 'updateStatistics'])->name('statistics.update');
+        Route::get('/privacy-policy', [\App\Http\Controllers\Admin\SettingController::class, 'privacyPolicy'])->name('privacy-policy');
+        Route::put('/privacy-policy', [\App\Http\Controllers\Admin\SettingController::class, 'updatePrivacyPolicy'])->name('privacy-policy.update');
     });
 });
 
